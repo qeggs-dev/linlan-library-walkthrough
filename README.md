@@ -1,8 +1,8 @@
 # 临岚市图书馆 · 无答案攻略
 
-**在线读：<https://qeggs-dev.github.io/linlan-library-walkthrough/>**
+**在线读：** [GitHub Pages](https://qeggs-dev.github.io/linlan-library-walkthrough/)　·　[Cloudflare Pages](https://linlan-library-walkthrough.pages.dev/)
 
-这是[临岚市图书馆 · 夜间官网](https://qeggs-dev.github.io/linlan-library/)的独立攻略页。
+这是[临岚市图书馆 · 夜间官网](https://qeggs-dev.github.io/linlan-library/)（[Cloudflare Pages 镜像](https://linlan-library.pages.dev/)）的独立攻略页。
 
 - **不写答案、不列算式**：只告诉您入口、数字门什么时候出现，以及线索藏在哪些子页、哪一段。
 - **每个小解密一个板块**：主线取书链、四道位面数字题，以及无题的总机番外。
