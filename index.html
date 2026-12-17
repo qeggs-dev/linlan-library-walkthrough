@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13211c">
+<meta name="description" content="临岚市图书馆 · 无答案攻略：只告诉您去哪里找，不写答案，不列算式。每个小解密一个板块。">
+<title>无答案攻略 · 只告诉您去哪里找｜临岚市图书馆</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://qeggs-dev.github.io/linlan-library-walkthrough/">
+<style>
+:root {
+  --paper: #f2ecdf; --paper-2: #fbf7ee; --paper-3: #e8e0cf;
+  --ink: #1d2b25; --ink-2: #45564e; --muted: #6e7a70;
+  --line: #d6ccb8; --line-strong: #b4aa93;
+  --accent: #9a5726; --green: #214b40; --green-deep: #11261f; --gold: #e3ad5d;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--green-deep); }
+body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
+a { color: var(--green); text-underline-offset: .24em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--gold); color: var(--green-deep); padding: 10px 18px; z-index: 99; }
+.skip:focus { left: 12px; top: 12px; }
+.sitebar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 16px clamp(20px, 5vw, 60px); background: #0d1d18; color: #b9c9bc; font-size: 12px; letter-spacing: .13em; border-bottom: 1px solid rgba(227,173,93,.25); }
+.sitebar b { color: #f3e8cf; font-weight: 500; }
+.sitebar a { color: #e3ad5d; text-decoration: none; border-bottom: 1px solid transparent; }
+.sitebar a:hover { border-color: currentColor; color: #ffe0a7; }
+.hero { position: relative; overflow: hidden; color: #f0e8d5; background: radial-gradient(1000px 560px at 78% 20%, #2e5147 0%, #183329 42%, #0f211b 100%); padding: clamp(58px, 10vw, 116px) clamp(20px, 6vw, 84px) clamp(54px, 7vw, 84px); border-bottom: 1px solid rgba(227,173,93,.3); }
+.hero::before { content: "攻略"; position: absolute; right: clamp(-10px, 2vw, 35px); top: 50%; transform: translateY(-50%); font-family: var(--serif); font-size: clamp(150px, 29vw, 430px); line-height: .85; letter-spacing: -.1em; color: rgba(236,219,184,.045); pointer-events: none; white-space: nowrap; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .65; }
+.hero-inner { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; }
+.hero .eyebrow { margin: 0 0 28px; color: #c2d4c2; font-size: 12px; letter-spacing: .26em; }
+.hero .eyebrow::before { content: ""; display: inline-block; width: 30px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--gold); }
+.hero h1 { margin: 0; color: #f4ebd4; font-family: var(--serif); font-weight: 400; font-size: clamp(57px, 8.8vw, 130px); line-height: 1.08; letter-spacing: .015em; text-shadow: 0 0 60px rgba(227,173,93,.1); }
+.hero .subtitle { margin: 24px 0 0; color: var(--gold); font-family: var(--serif); font-size: clamp(21px, 2.4vw, 33px); letter-spacing: .14em; }
+.hero .lede { max-width: 42em; margin: 23px 0 0; color: #cfd9ca; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.95; }
+.hero .stamp { display: inline-block; margin: 26px 0 0; padding: 7px 14px 6px; border: 1px solid rgba(227,173,93,.65); border-radius: 2px; color: #f1c779; font-family: var(--serif); font-size: 15px; line-height: 1.5; letter-spacing: .18em; transform: rotate(-1.4deg); }
+.hero .jump { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 32px; font-size: 13px; letter-spacing: .06em; }
+.hero .jump a { color: #f5e8c9; text-decoration: none; border-bottom: 1px solid rgba(227,173,93,.6); padding-bottom: 3px; }
+.hero .jump a:hover { color: #ffe0a7; border-color: #ffe0a7; }
+.page { max-width: 1240px; margin: 0 auto; padding: clamp(36px, 6vw, 74px) clamp(16px, 4vw, 48px) 100px; display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.side { position: sticky; top: 24px; }
+.side-title { margin: 0 0 12px; color: var(--muted); font-size: 10px; letter-spacing: .22em; }
+.toc { display: flex; flex-direction: column; border-top: 1px solid var(--line-strong); }
+.toc a { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 7px; align-items: baseline; padding: 11px 0; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 16px; line-height: 1.5; }
+.toc a span { color: var(--accent); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; }
+.toc a:hover { color: var(--accent); }
+.toc .sub { margin-top: 17px; border-top: 0; }
+.side-note { margin: 24px 0 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+.content { min-width: 0; }
+.intro { margin-bottom: 26px; padding: 0 0 30px; border-bottom: 1px solid var(--line-strong); }
+.intro h2 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(27px, 3vw, 38px); font-weight: 400; line-height: 1.5; color: var(--ink); }
+.intro p { margin: 0 0 12px; max-width: 54em; color: var(--ink-2); }
+.intro p:last-child { margin-bottom: 0; }
+.open-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; }
+.tip { padding: 15px 17px 14px; background: rgba(255,252,243,.66); border: 1px solid var(--line); border-radius: 2px; }
+.tip h3 { margin: 0 0 4px; color: var(--green); font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.5; }
+.tip p { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+.leaf { position: relative; margin: 0 0 32px; padding: clamp(22px, 3vw, 38px) clamp(19px, 3vw, 40px) clamp(24px, 3vw, 36px); background: var(--paper-2); border: 1px solid var(--line); border-top: 2px solid var(--green); box-shadow: 0 20px 46px -36px rgba(23,35,27,.5); scroll-margin-top: 18px; }
+.leaf.mainline { border-top-color: var(--accent); }
+.leaf.aside { border-top-color: #9b8754; background: #f5f0e3; }
+.leaf::before { content: attr(data-native); position: absolute; top: 13px; right: 17px; color: rgba(33,75,64,.12); font-family: var(--serif); font-size: 92px; line-height: 1; pointer-events: none; }
+.leaf-head { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; padding-right: 80px; }
+.leaf-no { color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; white-space: nowrap; }
+.leaf h2 { margin: 0; color: var(--ink); font-family: var(--serif); font-size: clamp(27px, 3vw, 38px); font-weight: 400; line-height: 1.45; }
+.ask { margin: 17px 0 0; padding: 13px 17px; background: #eef3ec; border-left: 3px solid var(--green); color: var(--green); font-family: var(--serif); font-size: clamp(19px, 1.9vw, 24px); line-height: 1.65; }
+.ask small { display: block; margin-bottom: 3px; color: var(--muted); font-family: var(--sans); font-size: 10.5px; letter-spacing: .15em; }
+.ask.quiet { background: #efece1; border-left-color: #9b8754; color: var(--ink-2); font-family: var(--sans); font-size: 14px; line-height: 1.8; }
+.step { position: relative; margin-top: 21px; padding-left: 28px; }
+.step::before { content: attr(data-n); position: absolute; left: 0; top: 1px; display: grid; width: 19px; height: 19px; place-items: center; color: var(--accent); border: 1px solid var(--line-strong); border-radius: 50%; font-family: var(--mono); font-size: 10px; line-height: 1; }
+.step h3 { margin: 0 0 5px; color: var(--green); font-family: var(--serif); font-size: clamp(19px, 1.8vw, 24px); font-weight: 600; line-height: 1.55; }
+.step p { margin: 0 0 8px; color: var(--ink-2); }
+.step p:last-child { margin-bottom: 0; }
+.note { margin: 19px 0 0; padding-left: 15px; border-left: 1px solid var(--line-strong); color: var(--muted); font-size: 12.5px; line-height: 1.85; }
+.places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 20px 0 0; }
+.place { padding: 15px 16px 14px; border: 1px solid var(--line); background: #f8f3e8; }
+.place h3 { margin: 0 0 3px; color: var(--green); font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.4; }
+.place .how { margin: 0 0 7px; color: var(--accent); font-size: 11px; line-height: 1.75; letter-spacing: .04em; }
+.place p:last-child { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.85; }
+.backline { margin: 20px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+.backline strong { color: var(--green); font-weight: 600; }
+.stuck { margin: 0 0 32px; padding: clamp(22px, 3vw, 38px) clamp(19px, 3vw, 40px); border: 1px dashed var(--line-strong); background: rgba(250,246,235,.55); }
+.stuck h2 { margin: 0 0 15px; font-family: var(--serif); font-size: clamp(26px, 2.8vw, 35px); font-weight: 400; }
+.stuck table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.8; }
+.stuck th, .stuck td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.stuck th { width: 31%; color: var(--green); font-weight: 500; }
+.stuck tr:last-child th, .stuck tr:last-child td { border-bottom: 0; }
+.blank { color: var(--muted); font-size: 12px; }
+.foot { padding: 26px clamp(20px, 5vw, 60px) 45px; background: #0d1d18; color: #aebfb2; font-size: 12px; line-height: 1.9; letter-spacing: .02em; text-align: center; }
+.foot b { font-weight: 400; color: #e8d9b4; }
+.foot a { color: #e3ad5d; text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+
+.leaf-summary, .stuck-summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
+.leaf-summary::-webkit-details-marker, .stuck-summary::-webkit-details-marker { display: none; }
+.leaf-summary { position: relative; z-index: 1; padding-right: 76px; }
+.leaf-title { margin: 0; color: var(--ink); font-family: var(--serif); font-size: clamp(27px, 3vw, 38px); font-weight: 400; line-height: 1.45; }
+.stuck-summary .leaf-title { font-size: clamp(26px, 2.8vw, 35px); }
+summary:hover .leaf-title, summary:focus-visible .leaf-title { color: var(--green); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.more { margin-left: auto; display: inline-flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+.more-open, .more-close { display: none; }
+details:not([open]) .more-open { display: inline; }
+details[open] .more-close { display: inline; }
+.chev { display: inline-block; color: var(--accent); font-family: var(--mono); font-size: 15px; transition: transform .2s var(--ease, ease); }
+details[open] .chev { transform: rotate(45deg); }
+details.leaf[open] > .leaf-summary, details.stuck[open] > .stuck-summary { margin-bottom: 2px; }
+.leaf[open]::before { opacity: 1; }
+details.leaf:not([open])::before { opacity: .7; }
+details.stuck { padding-top: 0; padding-bottom: 0; }
+details.stuck > .stuck-summary { padding: clamp(20px, 3vw, 32px) 0; position: relative; }
+details.stuck[open] > .stuck-summary { padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 15px; }
+details.stuck:not([open]) > .stuck-summary { padding-bottom: clamp(20px, 3vw, 32px); }
+.fold-hint { margin: 0 0 24px; padding-left: 16px; border-left: 2px solid var(--accent); color: var(--ink-2); font-size: 14px; line-height: 1.9; }
+.fold-hint strong { color: var(--green); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; gap: 25px; }
+  .side { position: static; }
+  .toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+  .toc a { grid-template-columns: 48px minmax(0, 1fr); font-size: 15px; }
+  .toc .sub { margin-top: 0; }
+  .side-note { margin-top: 14px; }
+}
+@media (max-width: 600px) {
+  .hero { padding-top: 52px; padding-bottom: 48px; }
+  .hero::before { font-size: 210px; right: -35px; opacity: .75; }
+  .hero .eyebrow { letter-spacing: .17em; }
+  .open-grid, .places { grid-template-columns: 1fr; }
+  .leaf { padding: 23px 17px 24px; }
+  .leaf-summary { padding-right: 0; }
+  .leaf::before { display: none; }
+  .more { margin-left: 0; flex-basis: 100%; }
+  .fold-hint { font-size: 13px; }
+  .step { padding-left: 25px; }
+  .stuck { padding: 21px 16px; }
+  .stuck table, .stuck thead, .stuck tbody, .stuck tr, .stuck th, .stuck td { display: block; width: 100%; }
+  .stuck thead { display: none; }
+  .stuck th { padding: 13px 0 1px; border-bottom: 0; }
+  .stuck td { padding: 0 0 13px; }
+  .toc { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  html, body { background: #fff; }
+  .sitebar, .hero .jump, .side, .foot { display: none !important; }
+  .hero { color: #000; background: #fff !important; padding: 12mm 0 8mm; border-bottom: 1px solid #777; }
+  .hero::before, .hero::after { display: none; }
+  .hero .eyebrow, .hero .lede, .hero .subtitle { color: #333; }
+  .hero h1 { color: #000; text-shadow: none; }
+  .hero .stamp { color: #000; border-color: #777; }
+  .page { display: block; max-width: none; padding: 6mm 0; }
+  .leaf, .stuck { break-inside: avoid; box-shadow: none; margin-bottom: 7mm; }
+  .leaf::before { display: none; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="sitebar">
+  <span><b>临岚市图书馆</b>　/　无答案攻略　·　只告诉您去哪里找</span>
+  <span><a href="https://qeggs-dev.github.io/linlan-library/">← 回临岚市图书馆（游戏）</a></span>
+</header>
+
+<section class="hero" aria-labelledby="pageTitle">
+  <div class="hero-inner">
+    <p class="eyebrow">FIELD NOTES / 随页便笺</p>
+    <h1 id="pageTitle">只告诉您<br>去哪里找。</h1>
+    <p class="subtitle">临岚市图书馆 · 无答案攻略</p>
+    <p class="lede">不写答案，不列算式，也不替您把线索对起来。这里只标明：哪一扇门、哪一段文字、哪几个子页、要留意哪些地方。每个小解密一个板块，默认收起——点标题，展开那一块。剩下的，自己读、自己数。</p>
+    <p class="stamp">不写答案 · 不列算式</p>
+    <div class="jump"><a href="#open">先学会开门</a><a href="#main-words">从主线开始</a><a href="#zero">直接看某个位面</a><a href="#stuck">卡住了？</a></div>
+  </div>
+</section>
+
+<main id="main" class="page">
+  <aside class="side" aria-label="攻略目录">
+    <p class="side-title">目录 / CONTENTS</p>
+    <nav class="toc" aria-label="各解密板块">
+      <a href="#main-words"><span>主线 01</span>五版「眉头字」</a>
+      <a href="#main-music"><span>主线 02</span>闭馆音乐</a>
+      <a href="#main-bell"><span>主线 03</span>值班铃</a>
+      <a href="#main-book"><span>主线 04</span>取书与结局</a>
+      <a href="#zero"><span>位面 01</span>0 位读者</a>
+      <a href="#stair"><span>位面 02</span>夹层</a>
+      <a href="#flesh"><span>位面 03</span>食书层</a>
+      <a href="#mirror"><span>位面 04</span>对页馆</a>
+      <a href="#echo"><span>番外</span>总机（没有题）</a>
+      <a class="sub" href="#stuck"><span>附录</span>卡住时的查漏表</a>
+    </nav>
+    <p class="side-note">提醒：主页上的「刷新」会换一张纸，也会换版面。在门口要让邀请句留在屏幕中间再按 F5 / Ctrl+R。地址栏不动是正常的。</p>
+  </aside>
+
+  <div class="content">
+    <section class="intro" id="open" aria-labelledby="openTitle">
+      <h2 id="openTitle">先学会开门</h2>
+      <p>本页是纯文字路标：<strong>没有最终答案、没有计算过程、也没有把任何数字线索直接代您解出来。</strong>每道题都是数字输入框，没有选项；答错只给一句冷话，不会扣分，可以一直重试。</p>
+      <div class="open-grid">
+        <div class="tip"><h3>刷新就是翻页</h3><p>地址栏一直不动，真正换的是内页。点链接或滚动只负责挪位置，<strong>进子页仍要刷新</strong>。</p></div>
+        <div class="tip"><h3>让邀请句留在屏幕中间</h3><p>看到「把这一页再翻一次」「再拨一次」这类话，把那一句停在视口中间一带，再刷新同一页；滚开就不响应。</p></div>
+        <div class="tip"><h3>不知道从哪进：看「夜巡路线」</h3><p>主页报头下面的导航里有「夜巡路线」。点其中地点名会滚到对应的邀请句；<strong>停稳之后，自己按刷新</strong>，它不会替您进。</p></div>
+        <div class="tip"><h3>每一篇都是独立的小故事</h3><p>从主页进；子页底部只回本位面。答题前回馆链接锁着；如果中途回主页，再从主页重进，这一篇会从开头重新上锁——本篇内从子页回原页则不会。</p></div>
+      </div>
+      <p class="note">阅读建议：先只看当前那一题的板块，别一口气翻完。每块最后的「回到哪里答」告诉您门和题面在哪儿，题面本身不剧透。</p>
+    </section>
+    <p class="fold-hint"><strong>各解密板块默认收起。</strong>点标题才展开；目录也会跳到并展开对应的那一块。想先被轻推，就先只开一块。</p>
+
+    <details class="leaf mainline" id="main-words" data-native="字">
+      <summary class="leaf-summary"><span class="leaf-no">主线 · 01</span><span class="leaf-title" id="mainWordsTitle" role="heading" aria-level="2">五版「眉头字」</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <div class="step" data-n="1"><h3>去哪里看</h3><p>主页最上方报头下面，<strong>「通知公告」</strong>栏里的头条标题。刷新主页会轮换版次（看《临图夜读》版次号）。把五个版次都看一遍。</p></div>
+      <div class="step" data-n="2"><h3>看哪里</h3><p>只看那一行<strong>头条标题题头开头最大的那一个字</strong>。不是首屏的大标语，也不是导航或栏目名。五个版次各记一个。</p></div>
+      <p class="note">这些字之后要按某个顺序取用；顺序在哪里？看下一块「闭馆音乐」。</p>
+    </details>
+
+    <details class="leaf mainline" id="main-music" data-native="音">
+      <summary class="leaf-summary"><span class="leaf-no">主线 · 02</span><span class="leaf-title" id="mainMusicTitle" role="heading" aria-level="2">闭馆音乐</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <div class="step" data-n="1"><h3>去哪里听</h3><p>滚到主页的<strong>「闭馆之后」</strong>，在<strong>「今夜的两个声音」</strong>声讯区，找到<strong>「闭馆音乐」</strong>卡片。</p></div>
+      <div class="step" data-n="2"><h3>怎么听</h3><p>先按卡片上的<strong>「音阶」</strong>，把每个唱名与卡片里的音阶对照听清楚；再按<strong>「播放今晚的闭馆音乐」</strong>，记下它依次出现的唱名。卡片里有「音阶对照」那行小字，若浏览器没自动出声先点报头的声音钮或再点一次按钮。</p></div>
+      <div class="step" data-n="3"><h3>唱名与数字的对应在哪里</h3><p>去翻主页「通知公告」各版的正文，其中一版是<strong>《铃声调整通知》</strong>；它交代了唱名怎么读成数字。把音乐里出现的先后次序，按那份通知读成数字次序。</p></div>
+      <p class="note">这一步只告诉您「去哪里找、把哪两处对起来」。具体的对应与最后的句子，请自己写在草稿纸上。</p>
+    </details>
+
+    <details class="leaf mainline" id="main-bell" data-native="铃">
+      <summary class="leaf-summary"><span class="leaf-no">主线 · 03</span><span class="leaf-title" id="mainBellTitle" role="heading" aria-level="2">值班铃</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <div class="step" data-n="1"><h3>去哪里听</h3><p>还是主页「闭馆之后」→「今夜的两个声音」声讯区，这次看<strong>「值班铃」</strong>卡片。</p></div>
+      <div class="step" data-n="2"><h3>怎么听</h3><p>按<strong>「试听值班铃」</strong>，听它把长短响分成几组。卡片下方可展开的<strong>《馆员内务手册》附录「铃语数字对照」</strong>里，写着短响和长响各自代表什么、一组读完是怎么算一个数字的。</p></div>
+      <div class="step" data-n="3"><h3>记什么</h3><p>按卡片说明把每一组的点／划对照成数字，按铃响的先后顺序记下来。它们会组成之后取书用的号码。</p></div>
+      <p class="note">不要凭印象记；先展开附录，把对照表看一眼再用。铃声里有很多相似的组。</p>
+    </details>
+
+    <details class="leaf mainline" id="main-book" data-native="书">
+      <summary class="leaf-summary"><span class="leaf-no">主线 · 04</span><span class="leaf-title" id="mainBookTitle" role="heading" aria-level="2">取书与结局</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <div class="step" data-n="1"><h3>取书码在哪里输</h3><p>滚到主页的<strong>「夜间阅览须知」</strong>，看这一节右栏的<strong>「闭架书库 · 夜间自助取书」</strong>白色取书卡。在「取书码」的输入处，输入您从值班铃自己解出的那串数字，再按<strong>「确认取书」</strong>。</p></div>
+      <div class="step" data-n="2"><h3>结局在哪里</h3><p>取书成功后会冒出<strong>取书凭条</strong>。按凭条里的<strong>「翻开《夜间阅览须知》」</strong>，就能翻到完整结局。书页末尾还有一条附则——那一句才是主线的收束。</p></div>
+      <p class="note">如果一直显示取书码不对：回上一块对了铃的点／划，再看附录的对照。主页的「检索」、常见问题与意见箱是气氛物件，不用在里面找取书码。</p>
+    </details>
+
+    <details class="leaf" id="zero" data-native="零">
+      <summary class="leaf-summary"><span class="leaf-no">位面 · 01</span><span class="leaf-title" id="zeroTitle" role="heading" aria-level="2">0 位读者</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <p class="ask"><small>到这一篇要回答的门上问题</small>「请问，您是第几位？」</p>
+      <div class="step" data-n="1"><h3>入口</h3><p>主页<strong>「闭馆之后」的 00:00 那一步</strong>（夜巡路线里的「闭馆之后的钟」）→ 把「另一个世界，零点见。」那一步留在屏幕中间，刷新。</p></div>
+      <div class="step" data-n="2"><h3>让数字门出现</h3><p>进去后按<strong>「登记入室」</strong>，直到数字「0」变红；再到名字栏交一个非空名字，等结果落到<strong>「名字有效：0 个字」</strong>。两件都做完，零点放行口才出现。不要在这之前急着找门。</p></div>
+      <div class="step" data-n="3"><h3>去哪里找四个子页</h3><p>门出现前后，页面会多出几处「把这一页再翻一次」的邀请。看句中的地点名，把该句滚到屏幕中间，再刷新：</p></div>
+      <div class="places">
+        <article class="place"><h3>空椅间</h3><p class="how">从 0 号座位旁的邀请进</p><p>看墙上的字，再看 0 号椅：它挂灯吗？入册吗？上面坐着的是谁？与别处说的「灯」是什么关系？</p></article>
+        <article class="place"><h3>装订室</h3><p class="how">从登记簿旁的邀请进</p><p>看架上摆的是什么册、数数一共多少册；读关于一册页数、封皮算不算人的原文。这一间里还会出现去<strong>留灯处</strong>的邀请。</p></article>
+        <article class="place"><h3>留灯处</h3><p class="how">从装订室的「未装订的，在留灯处」邀请进</p><p>看是谁点灯、数亮着几盏；还要分清「已装订的」与「未及装订的」各点不点灯。</p></article>
+        <article class="place"><h3>归零处</h3><p class="how">等名字归零后，从「0 个字」旁的邀请进</p><p>看归零收走的是字、页，还是灯；以及姓名栏原本的字数，算不算人数。</p></article>
+      </div>
+      <p class="backline"><strong>回到哪里答：</strong>沿子页底部的回原页链接回 <em>0 位读者</em>（不是回主页）。把四页看到的东西凑在一起，回到零点放行口填数字。答对才显示本篇结局，并解封回馆链接。</p>
+      <p class="note">这一篇的图有的只是气氛；精确数量与规矩都在正文和 alt 里读过再算。登记与名字没做到位时，门不会打开；中途回主页也会重新上锁。</p>
+    </details>
+
+    <details class="leaf" id="stair" data-native="阶">
+      <summary class="leaf-summary"><span class="leaf-no">位面 · 02</span><span class="leaf-title" id="stairTitle" role="heading" aria-level="2">夹层</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <p class="ask"><small>到这一篇要回答的门上问题</small>「到门前，左手扶了多久？」</p>
+      <div class="step" data-n="1"><h3>入口</h3><p>主页<strong>「本馆数据」</strong>的统计口径下方（夜巡路线里的「本馆数据」）→ 让楼梯那句邀请停在屏幕中间，刷新。进去后一直按<strong>「再上一级」</strong>，直到数字门出现。</p></div>
+      <div class="step" data-n="2"><h3>去哪里找四个子页</h3><p>门出现后，同页有四处「把这一页再翻一次」的邀请；看句中的地点名，各自滚到屏幕中间再刷新：</p></div>
+      <div class="places">
+        <article class="place"><h3>刻度阶</h3><p class="how">在楼层平面图下的邀请</p><p>看向下一跑一共有多少级、转角那一级怎么算；这一间给的是「每一跑」的长度。</p></article>
+        <article class="place"><h3>半级平台</h3><p class="how">在台阶段下的邀请</p><p>看从您现在这层往下到门一共有几跑；读清楚门的锁要的到底是什么（题面是哪一个时长）。</p></article>
+        <article class="place"><h3>七秒灯罩</h3><p class="how">在「灯管每七秒」那段下的邀请</p><p>看灯每多久眨一次、起步时刚眨过没有；以及每下一级要花多久、中途停不停。</p></article>
+        <article class="place"><h3>掌纹扶手</h3><p class="how">在「您若在楼上」附近关于扶手的邀请</p><p>看起步时哪只手扶栏、每次灯眨以后换不换手、先后顺序是什么。注意时间区间的开闭。</p></article>
+      </div>
+      <p class="backline"><strong>回到哪里答：</strong>子页底部只回<em>夹层</em>，不回主页。用四处读来的数字自己算出题面要的「左手扶栏」总时长；回到门的输入框填数字。答对才显示结局并放出回馆链接。</p>
+      <p class="note">按「再上一级」的次数、灯眨的间隔与换手的时点都要读原文，不靠直觉；「从门到24级」这类起点在门旁或子页里有写。</p>
+    </details>
+
+    <details class="leaf" id="flesh" data-native="吃">
+      <summary class="leaf-summary"><span class="leaf-no">位面 · 03</span><span class="leaf-title" id="fleshTitle" role="heading" aria-level="2">食书层</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <p class="ask"><small>到这一篇要回答的门上问题</small>「它第一口咽下去的那个字，一共有几画？」</p>
+      <div class="step" data-n="1"><h3>入口</h3><p>主页<strong>「闭架书库 · 夜间自助取书」</strong>白色取书卡／白卡下方那句邀请（夜巡路线里的「闭架书库」）。进去后一直按<strong>「翻开下一页」</strong>，翻到最后一页、看见「回」字还在；这时数字门与四处邀请一起出现。</p></div>
+      <div class="step" data-n="2"><h3>去哪里找四个子页</h3><p>四处邀请都写着地点名与「把这一页再翻一次」。让该句停在屏幕中间再刷新：</p></div>
+      <div class="places">
+        <article class="place"><h3>咬痕廊</h3><p class="how">从书脊齿痕的邀请进</p><p>看书脊上的残字：它们都缺了哪一边？缺口是什么形状？再看廊里说它「只吃」什么、不碰什么。</p></article>
+        <article class="place"><h3>反刍盆</h3><p class="how">从盆底残片的邀请进</p><p>看盆底被吐回来的四枚残片：它们原本长在字的哪一边、各是哪几枚部件。</p></article>
+        <article class="place"><h3>听胃管</h3><p class="how">从墙中管道的邀请进</p><p>把耳朵贴上去，看文字写的第一口回音读若什么；注意声调，以及它对应的那个声旁。</p></article>
+        <article class="place"><h3>缝字台</h3><p class="how">从粗线缝字的邀请进</p><p>看它只吞哪一种结构的字、左右两边各管什么；再找台角那张旧识字抄页，把每个部件的笔画数抄下来。</p></article>
+      </div>
+      <p class="backline"><strong>回到哪里答：</strong>四个子页底部只回<em>食书层</em>。把缺口形状、残片、读音、旧识字抄页的笔画数凑到一起，重新排出它第一口吃下去的那个字；回到「第一口，几画？」的数字框填出总画数。答对才显示结局并解封回馆链接。</p>
+      <p class="note">图的职责是气氛与对读；精确的部件与笔画数请以正文、抄页和 alt 的文字为准。先读完四页再答。</p>
+    </details>
+
+    <details class="leaf" id="mirror" data-native="镜">
+      <summary class="leaf-summary"><span class="leaf-no">位面 · 04</span><span class="leaf-title" id="mirrorTitle" role="heading" aria-level="2">对页馆</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <p class="ask"><small>到这一篇要回答的门上问题</small>「回望您的那一位，坐的是几号椅？」</p>
+      <div class="step" data-n="1"><h3>入口</h3><p>主页页脚以下的<strong>「校样批注／编务手记」</strong>整段里（夜巡路线里的「页脚以下的校样批注」）→ 让邀请停在屏幕中间再刷新。进去后点一次<strong>「回头看看」</strong>，数字门与四处邀请出现。原来的眨眼、眼睛、记录与读数都还在，不会妨碍答题。</p></div>
+      <div class="step" data-n="2"><h3>去哪里找四个子页</h3><p>门下方会有几处「把这一页再翻一次」的邀请；看句中的地点名，各自滚到屏幕中间再刷新：</p></div>
+      <div class="places">
+        <article class="place"><h3>反座厅</h3><p class="how">从照出空椅的邀请进</p><p>看四把空椅在镜中的排法与「镜子会反转左右」的说明；记下镜子里谁紧挨在谁左边。不要把镜中的左右直接当成实际左右。</p></article>
+        <article class="place"><h3>装订台</h3><p class="how">从红灯还亮的装订台邀请进</p><p>看压书板下便条写的是<strong>实际座位</strong>：装订与编目谁在谁的左边。</p></article>
+        <article class="place"><h3>红笔校样间</h3><p class="how">从摊着校样的台灯下邀请进</p><p>看批注：在实际座位上，谁不坐两端、又与谁相邻；以及几种笔里<strong>红笔只属于哪一位</strong>（读「红笔是谁的，谁就是……」那句）。</p></article>
+        <article class="place"><h3>对瞳室</h3><p class="how">从长久凝视的镜子邀请进</p><p>看镜前的台面上放着什么颜色的笔；那里写的「回望您的那一位，手边搁着……」把它对应回它的职位。</p></article>
+      </div>
+      <p class="backline"><strong>回到哪里答：</strong>子页底部只回<em>对页馆</em>。先把四把椅子的<strong>实际座次</strong>排出来，再找出「握红笔的职位」坐的是第几号（门旁旁注说明椅号从哪一端数）。回到数字门的输入框填下椅号；答对才显示结局并解封回馆链接。</p>
+      <p class="note">注意：镜中左右是反的；子页里标「实际座位上」的句子才是排座位的依据。</p>
+    </details>
+
+    <details class="leaf aside" id="echo" data-native="听">
+      <summary class="leaf-summary"><span class="leaf-no">番外 · 无题</span><span class="leaf-title" id="echoTitle" role="heading" aria-level="2">总机：没有题，随时挂断</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <p class="ask quiet"><small>这一篇不是需要答的题</small>没有数字门、没有输入框、没有锁住的回馆链接。想走随时可以走。</p>
+      <div class="step" data-n="1"><h3>入口</h3><p>主页<strong>「联系我们」</strong>的电话号码下方（夜巡路线里的「联系我们」）→ 让「我在听筒里等您」那句停在屏幕中间，刷新。</p></div>
+      <div class="step" data-n="2"><h3>怎么听完</h3><p>进页后不停按<strong>「拨 0」</strong>，直到听筒把整通对话说完。中途可按<strong>「挂断」</strong>：它会清空这一通，让您从第一声重新拨；<strong>底部「挂断，回临岚市图书馆」</strong>才是回馆。听完后长标签页内刷新会保留整通对话，回馆会清掉。</p></div>
+      <div class="step" data-n="3"><h3>两个子页在哪里找</h3><p>听到最后，页面会出现两处「把这一页再拨一次」的邀请（有地点名），滚到屏幕中间再刷新：</p></div>
+      <div class="places">
+        <article class="place"><h3>四楼配线槽</h3><p class="how">在页面上部「总机室在四楼」一段附近找回邀请</p><p>看墙上线路牌：几种颜色的线各通向哪一个位面；看 1998 年检修单的批注；看值班员怎么解释「声音」。它把总机与其它位面、整座图书馆的底细连在一起。</p></article>
+        <article class="place"><h3>慢半拍听音室</h3><p class="how">在通话记录下方、结局文字旁的邀请</p><p>看四段听音记录（四楼、空椅、对页与食书、借声的手）和「换台簿」；里面用另一种口气重述了其它谜题要找的线索。</p></article>
+      </div>
+      <p class="backline"><strong>为什么要看：</strong>它不解锁任何答案、也不影响其他四题，但会给您关于其它关卡与「本馆不记录」这条世界观的额外提示。卡住了，可以来这里换个角度看；看完从子页底部回总机，或直接挂断回馆。</p>
+    </details>
+
+    <details class="stuck" id="stuck">
+      <summary class="stuck-summary"><span class="leaf-no">附录</span><span class="leaf-title" id="stuckTitle" role="heading" aria-level="2">卡住时的查漏表</span><span class="more"><span class="more-open">点击展开</span><span class="more-close">收起</span><span class="chev" aria-hidden="true">＋</span></span></summary>
+      <table>
+        <thead><tr><th scope="col">症状</th><th scope="col">先检查哪里</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">点「夜巡路线」地点名后没有进门</th><td>它只会滚到该句附近，<strong>不会替您刷新</strong>。让邀请句留在屏幕中间，停稳后自己按 F5 / Ctrl+R。</td></tr>
+          <tr><th scope="row">已做了动作却不见门或邀请</th><td>检查是不是只完成了一半：登记到红 0 <strong>并且</strong>名字归零；书翻到「回」还在的末页；先「回头看看」；一直「再上一级」到门；把「拨 0」听完。</td></tr>
+          <tr><th scope="row">进了子页，回主页面后门不见了</th><td>检查点的是子页底部的「回原页」，还是点成了「回馆」。从主页重进会让这一篇重锁；子页回原页则保留已做进度。</td></tr>
+          <tr><th scope="row">数字填了几次都不对</th><td>检查四个子页是否都去过、题面要的<strong>单位</strong>是什么（几画／多久／几号……），再把页面正文、图注、alt 里的数字读全。数字不靠猜图上的小字。</td></tr>
+          <tr><th scope="row">听不到声音</th><td>先点一下页面或报头那个「声音：开／关」的小按钮；当次已点开但无声时，再按一次播放按钮。静音状态不妨碍其它谜题。</td></tr>
+          <tr><th scope="row">想从头再来</th><td>关掉页面重开，或从主页的夜巡路线重新进；本篇重进会重锁。所有进度只在您自己的浏览器本地，不上传。</td></tr>
+          <tr><th scope="row">怕被剧透</th><td>留在这份无答案攻略就好。不要打开标题含「solution／解法」的文件；那份含有最终答案与算式。</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><b>临岚市图书馆 · 无答案攻略</b>　·　不写答案，不列算式，只告诉您去哪里找。</p>
+  <p><a href="https://qeggs-dev.github.io/linlan-library/">回到临岚市图书馆（游戏）</a>　·　<a href="https://github.com/qeggs-dev/linlan-library">游戏仓库</a>　·　<a href="https://github.com/qeggs-dev/linlan-library-walkthrough">攻略仓库</a>　·　本站为虚构文艺作品。</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function openHash() {
+    var id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = location.hash.slice(1); }
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+  var anchors = document.querySelectorAll('a[href^="#"]');
+  for (var i = 0; i < anchors.length; i++) anchors[i].addEventListener('click', function () {
+    var t = document.getElementById(this.getAttribute('href').slice(1));
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  });
+  window.addEventListener('beforeprint', function () {
+    var ds = document.querySelectorAll('details');
+    for (var j = 0; j < ds.length; j++) if (!ds[j].open) { ds[j].setAttribute('data-print-open', '1'); ds[j].open = true; }
+  });
+  window.addEventListener('afterprint', function () {
+    var ds = document.querySelectorAll('details[data-print-open="1"]');
+    for (var k = 0; k < ds.length; k++) { ds[k].open = false; ds[k].removeAttribute('data-print-open'); }
+  });
+})();
+</script>
+</body>
+</html>
